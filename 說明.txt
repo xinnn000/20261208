@@ -1,0 +1,29 @@
+自行車零件廠 ERP｜多頁版範本 檔案說明
+=====================================
+
+【共用檔案：每個頁面都會用到】
+firebase-config.js   只放 firebaseConfig，整個系統只要在這裡貼一次
+common.js            登入檢查、上方選單、資料庫工具。新增頁面時只要改裡面的 PAGES 清單
+style.css            所有頁面共用的樣式
+
+【頁面】
+index.html           登入頁（電子郵件、Google、忘記密碼），網址打開就是這頁
+pending.html         待審核／已停用頁
+home.html            首頁，依角色列出可以使用的功能
+customers.html       範例功能：客戶主檔（以客戶編號當文件編號，不會重複）
+members.html         會員管理（只有 admin 能進）
+page-template.html   新功能頁範本：複製、改檔名後請 AI 填內容
+
+【新增一個功能頁的步驟】
+1. 複製 page-template.html，改名，例如 products.html
+2. 把 common.js 和這個新檔案一起交給 AI，請它依需求規格完成（提示詞範例寫在範本裡）
+3. 在 common.js 的 PAGES 加一行，例如：
+   { file: "products.html", label: "產品主檔", roles: ["admin", "production"] },
+4. 把新的 html 和改過的 common.js 上傳到 GitHub
+
+【注意】
+- 這個版本一定要用網址開啟（GitHub Pages），直接雙擊 html 檔會無法執行
+- 上傳 GitHub 時，把全部檔案一次拖進上傳區
+- Firestore 安全規則沿用 firestore-rules.txt，不用改
+- 分工建議：每位組員負責一個頁面，大家共用同一份 common.js；
+  要改 common.js 時先跟組長說，避免兩個人同時改互相覆蓋
